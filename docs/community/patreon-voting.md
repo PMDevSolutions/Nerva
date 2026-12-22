@@ -1,71 +1,37 @@
-# Patreon Supporter Voting Process
+# Roadmap voting for Patreon members
 
-This document outlines the roadmap voting process for Patreon supporters of the Nerva project.
+Builder and Sponsor members on [Patreon](https://www.patreon.com/PaulMakesThings?utm_source=github) vote on what gets built next in Nerva. Proposals and votes live in the [Roadmap category](https://github.com/PMDevSolutions/Nerva/discussions/categories/roadmap) on GitHub Discussions.
 
-## Overview
+## What a vote counts
 
-Patreon supporters have direct influence over Nerva development priorities through GitHub Discussions voting. Feature proposals are submitted, discussed, and voted on in the **Roadmap** category.
+| Tier | Price a month | Each vote counts |
+|------|---------------|------------------|
+| Free | $0 | No vote |
+| Supporter | $5 | No vote |
+| **Builder** | $15 | 2x |
+| **Sponsor** | $50 | 3x |
 
-## Getting Started
+The Patreon page lists everything else each tier includes.
 
-### 1. Link Your Accounts
+## How to vote
 
-To participate in voting, you need to link your Patreon and GitHub accounts:
+1. Send me your GitHub username in a message on Patreon, so I can match your votes to your tier.
+2. Read the proposals in the [Roadmap category](https://github.com/PMDevSolutions/Nerva/discussions/categories/roadmap).
+3. Add a thumbs up (:+1:) reaction to each proposal you want. Use the reaction, not the upvote arrow: GitHub shows me who reacted, but not who upvoted.
+4. Comment if you can say how you would use it.
 
-1. Go to your [Patreon settings](https://www.patreon.com/settings/apps)
-2. Connect your GitHub account
-3. Join the [Nerva Patreon community](https://www.patreon.com/PaulMakesThings) (if not already a member)
-4. Visit [Nerva Discussions](https://github.com/PMDevSolutions/Nerva/discussions)
+You can vote for as many proposals as you like, once each. To change your mind, remove the reaction.
 
-### 2. Access the Roadmap Category
+## How the votes are used
 
-Navigate to the **Roadmap** category in GitHub Discussions to see all active feature proposals.
+I read the tally when I plan the next release. The amount of work, how well the idea fits Nerva, and what has to be built first count too. The release notes say which proposals shipped.
 
-**Direct link:** [Nerva Roadmap Discussions](https://github.com/PMDevSolutions/Nerva/discussions/categories/roadmap)
+## Proposing a feature
 
-## How to Vote
+Anyone can open a proposal or join the discussion. You don't need to be on Patreon.
 
-### Casting Your Vote
+Search the category first, in case the idea is already there. Then start a new discussion with a short, clear title and this outline:
 
-1. **Browse** the Roadmap category for feature proposals
-2. **Read** the full proposal and existing comments
-3. **React** with a thumbs up (:+1:) on proposals you support
-4. **Comment** to provide additional context or suggestions
-
-### Voting Rules
-
-- **One reaction per proposal** - Your thumbs up counts as your vote
-- **Change your vote anytime** - Remove or add reactions as priorities change
-- **No duplicate proposals** - Search before creating new proposals
-- **Stay constructive** - Focus on feature value and use cases
-
-## Voting Power by Tier
-
-Your Patreon tier determines your voting influence:
-
-| Tier | Monthly | Voting Power | Additional Benefits |
-|------|---------|--------------|---------------------|
-| **Supporter** | $5 | 1x weight | Roadmap access, Discord role |
-| **Contributor** | $15 | 2x weight | Early beta access, monthly updates |
-| **Champion** | $30 | 3x weight | Implementation input, priority support |
-
-Voting weights are applied when calculating feature priority scores.
-
-## Proposing Features
-
-### Before You Propose
-
-1. **Search existing proposals** - Your idea may already exist
-2. **Check the roadmap** - It might be planned or in progress
-3. **Review guidelines** - Ensure your proposal fits project scope
-
-### Creating a Proposal
-
-Create a new discussion in the Roadmap category with:
-
-**Title:** Clear, concise feature name (e.g., "Add dark mode support")
-
-**Body template:**
 ```markdown
 ## Summary
 [One paragraph describing the feature]
@@ -73,94 +39,23 @@ Create a new discussion in the Roadmap category with:
 ## Problem
 [What problem does this solve?]
 
-## Proposed Solution
+## Proposed solution
 [How should it work?]
 
-## Use Cases
+## Use cases
 - [Use case 1]
 - [Use case 2]
 
-## Alternatives Considered
-[Other approaches you considered]
-
-## Additional Context
-[Screenshots, mockups, links, etc.]
+## Alternatives considered
+[Other approaches you thought about]
 ```
 
-## Priority Calculation
+## Questions
 
-Features are prioritized using a weighted scoring system:
-
-```
-Priority Score = (Supporter Votes x 1) + (Contributor Votes x 2) + (Champion Votes x 3)
-                 + Technical Feasibility Score + Alignment Score
-```
-
-### Factors Considered
-
-1. **Weighted vote count** - Sum of tier-weighted votes
-2. **Technical feasibility** - Effort and complexity assessment
-3. **Project alignment** - Fit with Nerva vision and architecture
-4. **Community discussion** - Quality of feedback and refinements
-5. **Dependencies** - Required groundwork and prerequisites
-
-## Voting Timeline
-
-### Monthly Cycle
-
-| Week | Activity |
-|------|----------|
-| Week 1-2 | Proposal submission and discussion |
-| Week 3 | Voting period (final votes cast) |
-| Week 4 | Priority review and sprint planning |
-
-### Updates
-
-- **Weekly:** New proposals announced in Discord
-- **Monthly:** Top-voted features announced, roadmap updated
-- **Quarterly:** Major milestone review and retrospective
-
-## Transparency
-
-### Public Metrics
-
-We publish voting results and decision rationale:
-
-- Vote counts (anonymized by tier)
-- Priority scores and rankings
-- Selection decisions with explanations
-- Implementation progress updates
-
-### Feedback Loop
-
-After features ship:
-1. Announcement in Discussions
-2. Feedback thread created
-3. Retrospective shared with voters
-
-## FAQ
-
-### Can I vote without being a Patreon supporter?
-Community members can participate in discussions, but voting power is reserved for Patreon supporters.
-
-### How soon are voted features implemented?
-Top-voted features are added to upcoming sprints. Implementation timing depends on complexity and current workload.
-
-### Can I change my vote?
-Yes, add or remove reactions anytime before voting closes.
-
-### What happens to rejected proposals?
-Proposals may be revisited in future cycles. We provide feedback on why proposals weren't selected.
-
-### How do I verify my tier is recognized?
-Your GitHub username appears in our Patreon supporter list. Contact us if there are discrepancies.
-
-## Contact
-
-- **Discussion questions:** Comment in the relevant thread
-- **Voting issues:** Open a Discussion in Q&A category
-- **Patreon issues:** Email support@nerva.dev
+- About a proposal: comment on it.
+- About voting: open a discussion in [Q&A](https://github.com/PMDevSolutions/Nerva/discussions/categories/q-a).
+- About your membership: send me a message on Patreon.
 
 ---
 
-*Last updated: 2026-04-07*
+*Last updated: 2026-12-21*
