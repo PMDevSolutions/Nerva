@@ -301,6 +301,17 @@ describe("security-scan.sh", () => {
       expect(calls()).toEqual(["pnpm audit --audit-level moderate"]);
     });
 
+    // `echo "$out" | grep -q` under pipefail: grep exits on the first match,
+    // echo gets SIGPIPE, and a clean audit was reported as vulnerable. It takes
+    // more output than a pipe buffer holds (64 KB on Linux) to trigger it.
+    it("reports a clean audit even when its output is larger than a pipe buffer", () => {
+      const { env } = makeApi({ audit: NO_VULNS + "progress: resolving packages\n".repeat(20000) });
+      const r = runBash(SCRIPT, ["--audit-only"], { env });
+      expect(r.stdout).toContain("No known vulnerabilities in dependencies.");
+      expect(r.stdout).not.toContain("Vulnerabilities detected");
+      expect(r.exitCode).toBe(0);
+    });
+
     it("--level is passed to pnpm audit and overrides security.audit.level", () => {
       const { env, calls } = makeApi({ config: { security: { audit: { level: "critical" } } } });
       runBash(SCRIPT, ["--audit-only"], { env });
