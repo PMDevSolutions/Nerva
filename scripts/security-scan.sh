@@ -76,7 +76,9 @@ run_audit() {
 
   AUDIT_OUTPUT=$(pnpm audit --audit-level "$AUDIT_LEVEL" 2>&1) || true
 
-  if echo "$AUDIT_OUTPUT" | grep -q "No known vulnerabilities found"; then
+  # Here-string, not a pipe: under pipefail, grep -q can end echo early (SIGPIPE)
+  # and turn a match into a failure.
+  if grep -q "No known vulnerabilities found" <<< "$AUDIT_OUTPUT"; then
     success "No known vulnerabilities in dependencies."
   else
     warn "Vulnerabilities detected:"

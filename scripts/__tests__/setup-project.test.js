@@ -146,6 +146,15 @@ describe("setup-project.sh", () => {
     expect(node.stdout).toContain("Would run: pnpm add @hono/node-server");
   });
 
+  // Hono 5 moved the runtime adapters out of the core package, so src/lambda.ts
+  // needs @hono/aws-lambda installed next to hono.
+  it("installs the AWS Lambda adapter package only for --lambda", () => {
+    const lambda = dryRun("adapter-lambda", ["--lambda"]);
+    expect(lambda.stdout).toContain("Would run: pnpm add @hono/aws-lambda @hono/node-server");
+    const node = dryRun("adapter-node", ["--node"]);
+    expect(node.stdout).not.toContain("@hono/aws-lambda");
+  });
+
   it("--multi-tenant adds the tenancy files and reports the tenancy mode", () => {
     const r = dryRun("mt-proj", ["--node", "--multi-tenant"]);
     for (const f of ["config", "schema", "middleware", "row-scope", "schema-scope"]) {
