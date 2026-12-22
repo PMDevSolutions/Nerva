@@ -6,8 +6,10 @@ A Claude Code-integrated API & backend development framework with TypeScript, Ho
 
 [![CI](https://github.com/PMDevSolutions/Nerva/actions/workflows/ci.yml/badge.svg)](https://github.com/PMDevSolutions/Nerva/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Patreon](https://img.shields.io/badge/Patreon-Support-orange?logo=patreon)](https://www.patreon.com/PaulMakesThings)
+[![Patreon](https://img.shields.io/badge/Patreon-Support-orange?logo=patreon)](https://www.patreon.com/PaulMakesThings?utm_source=github)
 [![All Contributors](https://img.shields.io/github/all-contributors/PMDevSolutions/Nerva?color=ee8449&style=flat-square)](#contributors)
+
+Claude writes this code. What goes wrong, and how it gets caught, is on my [Patreon](https://www.patreon.com/PaulMakesThings?utm_source=github), free to read.
 
 ---
 
@@ -250,9 +252,9 @@ This project follows the [all-contributors](https://allcontributors.org) specifi
 
 ## Support the Project
 
-Nerva is free and open source. If you find it useful, consider supporting development on [Patreon](https://www.patreon.com/PaulMakesThings). Supporters get voting power on the development roadmap.
+Nerva is free and open source. There's more on my [Patreon](https://www.patreon.com/PaulMakesThings?utm_source=github). The stories are free to read, and paying members get the prompt and the check behind each one.
 
-See the [Patreon voting process](docs/community/patreon-voting.md) for details.
+Builder and Sponsor members also vote on what gets built next. See the [voting process](docs/community/patreon-voting.md).
 
 ## Security
 
