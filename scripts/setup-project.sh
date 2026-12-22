@@ -253,8 +253,9 @@ elif [[ "$PLATFORM" == "lambda" ]]; then
   copy_file "$TEMPLATES_DIR/snippets/aws-lambda/src/lambda.ts" "$API_DIR/src/lambda.ts"
   copy_file "$TEMPLATES_DIR/snippets/aws-lambda/src/dev.ts" "$API_DIR/src/dev.ts"
   copy_file "$TEMPLATES_DIR/snippets/aws-lambda/src/config.ts" "$API_DIR/src/config.ts"
-  # Local dev server only; production traffic goes through src/lambda.ts
-  run_cmd pnpm add @hono/node-server
+  # @hono/aws-lambda is the adapter src/lambda.ts imports (Hono 5 moved it out of
+  # the core package). node-server is the local dev server only.
+  run_cmd pnpm add @hono/aws-lambda @hono/node-server
 else
   copy_file "$TEMPLATES_DIR/snippets/node/src/index.ts" "$API_DIR/src/index.ts"
   copy_file "$TEMPLATES_DIR/snippets/node/src/config.ts" "$API_DIR/src/config.ts"
@@ -744,7 +745,7 @@ READMECF
 
 The API deploys as a single Lambda function behind an API Gateway **HTTP API**
 (payload format 2.0), defined in `api/template.yaml` (AWS SAM). Hono's
-`aws-lambda` adapter (`api/src/lambda.ts`) translates Lambda events into
+`@hono/aws-lambda` adapter (`api/src/lambda.ts`) translates Lambda events into
 standard Requests, so the same app code runs locally, in tests, and on Lambda.
 
 ```bash

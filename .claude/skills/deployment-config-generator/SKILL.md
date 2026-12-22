@@ -259,13 +259,14 @@ the Lambda entry point. Canonical templates live in `templates/aws-lambda/`
 (`template.yaml`, `samconfig.toml`, `esbuild.config.mjs`, `deploy.yml`,
 `docker-compose.yml` for the local dev database).
 
-The Lambda entry point uses Hono's AWS Lambda adapter. The adapter ships inside
-the core `hono` package (`hono/aws-lambda`) -- there is no separate package to
-install:
+The Lambda entry point uses Hono's AWS Lambda adapter, which is its own package,
+`@hono/aws-lambda`. Hono 5 removed the old `hono/aws-lambda` import, and the
+package also works with Hono 4.13.9 and later. Install it with
+`pnpm add @hono/aws-lambda`:
 
 ```typescript
 // api/src/lambda.ts
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import app from './index.js';
 
 export const handler = handle(app);

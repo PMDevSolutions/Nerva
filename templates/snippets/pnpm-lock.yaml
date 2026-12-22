@@ -14,9 +14,12 @@ importers:
       '@faker-js/faker':
         specifier: ^10.6.0
         version: 10.6.0
+      '@hono/aws-lambda':
+        specifier: ^1.0.3
+        version: 1.0.3(hono@4.13.27)
       '@hono/node-server':
         specifier: ^1.16.0
-        version: 1.19.14(hono@4.12.18)
+        version: 1.19.14(hono@4.13.27)
       '@types/node':
         specifier: ^25.6.0
         version: 25.8.0
@@ -24,8 +27,8 @@ importers:
         specifier: ^0.45.2
         version: 0.45.2(@cloudflare/workers-types@4.20260511.1)(postgres@3.4.9)
       hono:
-        specifier: ^4.12.14
-        version: 4.12.18
+        specifier: ^4.13.9
+        version: 4.13.27
       postgres:
         specifier: ^3.4.5
         version: 3.4.9
@@ -44,6 +47,12 @@ packages:
   '@faker-js/faker@10.6.0':
     resolution: {integrity: sha512-3RQHgEtvL1Frl/d1cSreo7qhJ3Gk1OdNUai/CtZ8G+wYeRQnJih3s9xJ9/kgYekPQRdwgh0HXRPqMlzWGwivIQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0, npm: '>=10'}
+
+  '@hono/aws-lambda@1.0.3':
+    resolution: {integrity: sha512-EIj0KgAhUXtd2tIIWDyql9nEwFer+DzliaSW9lKA+zlkKnxR6NmzgGZgbctiDhH5yrzEWRBayFu7beR6BYM35A==}
+    engines: {node: '>=16.9.0'}
+    peerDependencies:
+      hono: '>=4.13.9 || ^5.0.0-0'
 
   '@hono/node-server@1.19.14':
     resolution: {integrity: sha512-GwtvgtXxnWsucXvbQXkRgqksiH2Qed37H9xHZocE5sA3N8O8O8/8FA3uclQXxXVzc9XBZuEOMK7+r02FmSpHtw==}
@@ -146,8 +155,8 @@ packages:
       sqlite3:
         optional: true
 
-  hono@4.12.18:
-    resolution: {integrity: sha512-RWzP96k/yv0PQfyXnWjs6zot20TqfpfsNXhOnev8d1InAxubW93L11/oNUc3tQqn2G0bSdAOBpX+2uDFHV7kdQ==}
+  hono@4.13.27:
+    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
     engines: {node: '>=16.9.0'}
 
   postgres@3.4.9:
@@ -171,9 +180,13 @@ snapshots:
 
   '@faker-js/faker@10.6.0': {}
 
-  '@hono/node-server@1.19.14(hono@4.12.18)':
+  '@hono/aws-lambda@1.0.3(hono@4.13.27)':
     dependencies:
-      hono: 4.12.18
+      hono: 4.13.27
+
+  '@hono/node-server@1.19.14(hono@4.13.27)':
+    dependencies:
+      hono: 4.13.27
 
   '@types/node@25.8.0':
     dependencies:
@@ -184,7 +197,7 @@ snapshots:
       '@cloudflare/workers-types': 4.20260511.1
       postgres: 3.4.9
 
-  hono@4.12.18: {}
+  hono@4.13.27: {}
 
   postgres@3.4.9: {}
 

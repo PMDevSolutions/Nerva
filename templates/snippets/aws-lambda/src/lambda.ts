@@ -1,4 +1,4 @@
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import app from './index.js';
 
 // AWS Lambda entry point. The adapter translates API Gateway events (payload
