@@ -231,7 +231,23 @@ jobs:
         run: bash scripts/check-doc-counts.sh
 
       - name: Prerequisites check (output contract smoke test)
-        run: bash scripts/check-prerequisites.sh || true
+        # Exit 0 (ready) and exit 1 (something required is missing) are both
+        # fine on a CI runner. Exit 2 is a script error, and a run without the
+        # verdict line has broken the output contract: both fail this step.
+        run: |
+          set +e
+          out="$(bash scripts/check-prerequisites.sh)"
+          code=$?
+          set -e
+          echo "$out"
+          if [ "$code" -gt 1 ]; then
+            echo "::error::check-prerequisites.sh exited $code"
+            exit 1
+          fi
+          if ! echo "$out" | grep -Eq 'Ready to use Nerva: (YES|NO)'; then
+            echo "::error::check-prerequisites.sh printed no verdict line"
+            exit 1
+          fi
 
       - name: Run script and hook tests
         run: pnpm test -- --reporter=verbose
@@ -333,6 +349,90 @@ jobs:
         if: matrix.flags == '--multi-tenant'
         run: pnpm test
         working-directory: demo-${{ matrix.label }}/api
+
+  # ── Build and start the Docker image of a generated project ──────────────
+  # generated-projects above only type-checks. This job builds the image the
+  # way Railway, Fly.io or a teammate would: from a clean clone, where git has
+  # dropped the empty directories and .gitignore has dropped node_modules. It
+  # then starts the stack and calls /health, so an image that builds but cannot
+  # start fails here too (#122, #156).
+  docker-build:
+    name: Docker Build & Boot (generated node project)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - run: corepack enable
+
+      - name: Generate project
+        run: ./scripts/setup-project.sh demo-docker --node
+
+      - name: Make a clean clone of it
+        run: |
+          cd demo-docker
+          git init -q
+          git add -A
+          git -c user.name=ci -c user.email=ci@example.invalid commit -q -m "generated project"
+          git clone -q . ../demo-docker-clean
+
+      - name: Build the image and start the stack
+        working-directory: demo-docker-clean/api
+        run: docker compose up -d --build --wait --wait-timeout 180
+
+      - name: Check the API answers, sees the database and runs as non-root
+        working-directory: demo-docker-clean/api
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:3000/health | tee health.json
+          grep -q '"database":"connected"' health.json
+          test "$(docker compose exec -T api whoami)" = "appuser"
+
+      - name: Show container logs
+        if: failure()
+        working-directory: demo-docker-clean/api
+        run: docker compose logs --no-color
+
+      - name: Stop the stack
+        if: always()
+        working-directory: demo-docker-clean/api
+        run: docker compose down -v
+
+  # ── The example projects' own test suites ────────────────────────────────
+  examples:
+    name: Example Tests (${{ matrix.example }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [blog-api-node, todo-api-cloudflare]
+    defaults:
+      run:
+        working-directory: examples/${{ matrix.example }}/api
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - run: corepack enable
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Type-check
+        run: pnpm typecheck
+
+      - name: Run the example's tests
+        run: pnpm test
+
+      - name: Build the example's Docker image
+        if: matrix.example == 'blog-api-node'
+        run: docker build -t blog-api-node:ci .
 
   check-links:
     name: Check Markdown Links

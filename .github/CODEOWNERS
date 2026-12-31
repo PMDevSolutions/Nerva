@@ -1,0 +1,30 @@
+# Owners of the test gate: the CI workflows, the configs that decide which tests
+# and checks run, and the scripts CI runs. With "Require review from Code Owners"
+# on for main, a pull request from anyone else that changes one of these needs
+# the owner's review, so one pull request cannot weaken a test and the gate that
+# runs it (issue #156).
+
+# CI workflows, the Dependabot config and this file
+/.github/ @PAMulligan
+
+# The package scripts CI calls and the commit checks
+/package.json @PAMulligan
+/commitlint.config.js @PAMulligan
+/.husky/ @PAMulligan
+
+# Scripts CI runs, and their tests
+/scripts/verify-all.sh @PAMulligan
+/scripts/check-doc-counts.sh @PAMulligan
+/scripts/check-prerequisites.sh @PAMulligan
+/scripts/validate-pipeline-config.js @PAMulligan
+/scripts/lib/ @PAMulligan
+/scripts/__tests__/ @PAMulligan
+
+# The configs the template type-check job reads, and the test and lint configs
+# copied into every generated project
+/templates/snippets/package.json @PAMulligan
+/templates/snippets/tsconfig.*.json @PAMulligan
+/templates/shared/ @PAMulligan
+
+# The examples' test configs
+/examples/*/api/vitest.config.ts @PAMulligan

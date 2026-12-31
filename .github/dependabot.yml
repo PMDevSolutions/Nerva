@@ -17,3 +17,46 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "ci(deps):"
+
+  # The Dockerfiles pin their base image by exact tag and digest, and the
+  # compose files pin image versions. These two entries keep the pins moving.
+  # The three production Dockerfiles must stay identical
+  # (scripts/__tests__/docker-templates.test.js), so each ecosystem is updated
+  # in one grouped pull request across its directories.
+  - package-ecosystem: "docker"
+    directories:
+      - "/templates/node-server"
+      - "/templates/docker"
+      - "/examples/blog-api-node/api"
+      - "/.devcontainer"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps):"
+    groups:
+      docker-images:
+        patterns: ["*"]
+    ignore:
+      # A new Node.js major is a decision, not a routine update.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "docker-compose"
+    directories:
+      - "/templates/node-server"
+      - "/templates/docker"
+      - "/templates/aws-lambda"
+      - "/examples/blog-api-node/api"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps):"
+    groups:
+      compose-images:
+        patterns: ["*"]
+    ignore:
+      # A new PostgreSQL or Redis major needs a data migration plan.
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major"]
