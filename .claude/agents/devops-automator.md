@@ -15,23 +15,26 @@ Build optimized Docker images for Node.js API deployments using multi-stage buil
 # Stage 1: Install dependencies
 FROM node:20-slim AS deps
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
-COPY package.json pnpm-lock.yaml ./
+# pnpm-workspace.yaml carries the build-script allowlist; the * keeps the line
+# valid when a project has none.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* ./
+# Install the pnpm named in package.json's "packageManager", never pnpm@latest:
+# a newer pnpm can refuse the lockfile an older one wrote.
+RUN corepack enable && corepack install
 RUN pnpm install --frozen-lockfile --prod
 
 # Stage 2: Build
 FROM node:20-slim AS build
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* ./
+RUN corepack enable && corepack install
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-# Stage 3: Production
+# Stage 3: Production (runs node only, so it needs no pnpm)
 FROM node:20-slim AS production
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
 ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
