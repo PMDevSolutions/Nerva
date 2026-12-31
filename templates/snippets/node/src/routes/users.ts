@@ -1,18 +1,18 @@
 import { Hono } from 'hono';
 import { eq } from 'drizzle-orm';
-import { db } from '../db/client';
-import { users } from '../db/schema';
+import { db } from '../db/client.js';
+import { users } from '../db/schema.js';
 import {
   includeDeletedQuerySchema,
   softDelete,
   softDeleteFilter,
-} from '../db/soft-delete';
+} from '../db/soft-delete.js';
 
 /**
  * Example resource routes demonstrating the soft-delete pattern from
  * `../db/soft-delete`. Wire them into the app where a database is available:
  *
- *   import { usersRoutes } from './routes/users';
+ *   import { usersRoutes } from './routes/users.js';
  *   app.route('/users', usersRoutes);
  *
  * Soft-delete rules of thumb:

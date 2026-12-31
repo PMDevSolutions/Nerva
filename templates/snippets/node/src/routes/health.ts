@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
-import { config } from '../config';
-import { pingDatabase } from '../db/ping';
+import { config } from '../config.js';
+import { pingDatabase } from '../db/ping.js';
 
 const startTime = Date.now();
 

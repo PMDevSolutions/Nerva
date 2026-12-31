@@ -76,7 +76,7 @@ const SHARED_FILES = [
   "README.md", "api/.gitignore",
 ];
 
-const DOCKER = ["api/Dockerfile", "api/docker-compose.yml", "api/.env.example"];
+const DOCKER = ["api/Dockerfile", "api/.dockerignore", "api/docker-compose.yml", "api/.env.example"];
 const PLATFORM_FILES = {
   cloudflare: ["api/wrangler.toml", "api/.dev.vars.example"],
   node: DOCKER,
