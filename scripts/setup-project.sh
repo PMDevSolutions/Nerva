@@ -27,6 +27,7 @@ TEMPLATES_DIR="$PROJECT_ROOT/templates"
 if [[ $# -lt 1 ]]; then
   error "Missing project name."
   echo "Usage: $0 <project-name> [--cloudflare|--node|--lambda|--railway|--fly] [--multi-tenant] [--dry-run]"
+  echo "  <project-name>  Lower-case letters, digits, hyphens, underscores and dots (for example my-api)"
   echo "  --cloudflare    Set up for Cloudflare Workers deployment"
   echo "  --node          Set up for Node.js / Docker deployment (default)"
   echo "  --lambda        Set up for AWS Lambda deployment (SAM + API Gateway HTTP API)"
@@ -39,6 +40,17 @@ fi
 
 PROJECT_NAME="$1"
 shift
+
+# The name becomes a directory, the package name and part of container names.
+# Refuse anything that is not a plain lower-case name before creating a thing:
+# a quoted "demo --railway" used to become a directory with a space in it, and
+# a flag given first (--dry-run) used to be taken as the name.
+if [[ ! "$PROJECT_NAME" =~ ^[a-z0-9][a-z0-9._-]*$ ]]; then
+  error "Invalid project name: $PROJECT_NAME"
+  echo "Use lower-case letters, digits, hyphens, underscores and dots, starting with a letter or a digit. Example: my-api" >&2
+  echo "The name comes first, then the options: $0 my-api --node" >&2
+  exit 1
+fi
 
 PLATFORM="node"
 MULTI_TENANT=false
@@ -325,8 +337,10 @@ if [[ "$PLATFORM" == "cloudflare" ]]; then
   copy_file "$TEMPLATES_DIR/snippets/cloudflare/tests/unit/health.test.ts" "$API_DIR/tests/unit/health.test.ts"
 elif [[ "$PLATFORM" == "lambda" ]]; then
   copy_file "$TEMPLATES_DIR/snippets/aws-lambda/tests/unit/health.test.ts" "$API_DIR/tests/unit/health.test.ts"
+  copy_file "$TEMPLATES_DIR/snippets/aws-lambda/tests/unit/config.test.ts" "$API_DIR/tests/unit/config.test.ts"
 else
   copy_file "$TEMPLATES_DIR/snippets/node/tests/unit/health.test.ts" "$API_DIR/tests/unit/health.test.ts"
+  copy_file "$TEMPLATES_DIR/snippets/node/tests/unit/config.test.ts" "$API_DIR/tests/unit/config.test.ts"
 fi
 
 success "Initial source files created."
@@ -376,6 +390,8 @@ LOG_LEVEL=debug
 APP_VERSION=0.0.1
 HEALTH_DB_TIMEOUT_MS=2000
 # Required in production (min 32 chars). Generate with: openssl rand -hex 32
+# The value below is for local development only. It is public, and the API
+# refuses to start with it when NODE_ENV is production.
 JWT_SECRET=dev-secret-change-me-in-production-min-32-chars
 LENVEOF
 
@@ -407,6 +423,8 @@ LOG_LEVEL=debug
 APP_VERSION=0.0.1
 HEALTH_DB_TIMEOUT_MS=2000
 # Required in production (min 32 chars). Generate with: openssl rand -hex 32
+# The value below is for local development only. It is public, and the API
+# refuses to start with it when NODE_ENV is production.
 JWT_SECRET=dev-secret-change-me-in-production-min-32-chars
 RENVEOF
 
@@ -436,6 +454,8 @@ LOG_LEVEL=debug
 APP_VERSION=0.0.1
 HEALTH_DB_TIMEOUT_MS=2000
 # Required in production (min 32 chars). Generate with: openssl rand -hex 32
+# The value below is for local development only. It is public, and the API
+# refuses to start with it when NODE_ENV is production.
 JWT_SECRET=dev-secret-change-me-in-production-min-32-chars
 FENVEOF
 
@@ -459,6 +479,8 @@ LOG_LEVEL=debug
 APP_VERSION=0.0.1
 HEALTH_DB_TIMEOUT_MS=2000
 # Required in production (min 32 chars). Generate with: openssl rand -hex 32
+# The value below is for local development only. It is public, and the API
+# refuses to start with it when NODE_ENV is production.
 JWT_SECRET=dev-secret-change-me-in-production-min-32-chars
 ENVEOF
 

@@ -154,3 +154,31 @@ describe("source the image compiles and runs", () => {
     for (const spec of specifiers) expect(spec, `${rel}: ${spec}`).toMatch(/\.js$/);
   });
 });
+
+describe("generated config", () => {
+  // The Node and Lambda targets ship the same src/config.ts and the same test
+  // for it. Both must refuse the public development JWT secret in production
+  // (.env.example carries that value, and it is long enough to pass a length
+  // check).
+  const pairs = [
+    ["templates/snippets/node/src/config.ts", "templates/snippets/aws-lambda/src/config.ts"],
+    ["templates/snippets/node/tests/unit/config.test.ts", "templates/snippets/aws-lambda/tests/unit/config.test.ts"],
+  ];
+
+  it.each(pairs)("%s and %s are the same file", (a, b) => {
+    expect(read(b)).toBe(read(a));
+  });
+
+  it("refuses the development default by name when NODE_ENV is production", () => {
+    const config = read("templates/snippets/node/src/config.ts");
+    expect(config).toMatch(/const DEV_JWT_SECRET = '[^']{32,}';/);
+    expect(config).toMatch(/\.refine\(\(value\) => value !== DEV_JWT_SECRET/);
+    expect(config).toMatch(/\.default\(DEV_JWT_SECRET\)/);
+  });
+
+  it("ships a test that loads the config in production with the default and expects a failure", () => {
+    const test = read("templates/snippets/node/tests/unit/config.test.ts");
+    expect(test).toContain("rejects the public development default in production");
+    expect(test).toContain("../../src/config.js");
+  });
+});

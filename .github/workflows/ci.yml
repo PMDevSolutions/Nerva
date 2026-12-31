@@ -326,8 +326,8 @@ jobs:
           - { platform: lambda, label: lambda }
           - { platform: railway, label: railway }
           - { platform: fly, label: fly }
-          # Multi-tenant variant: also runs the tenant-isolation tests, since
-          # the tenancy scaffolding ships its own test suite.
+          # Multi-tenant variant: its test run includes the tenant-isolation
+          # suite that the tenancy scaffolding ships.
           - { platform: node, label: node-multi-tenant, flags: --multi-tenant }
     steps:
       - uses: actions/checkout@v7
@@ -345,8 +345,10 @@ jobs:
         run: pnpm typecheck
         working-directory: demo-${{ matrix.label }}/api
 
-      - name: Run tenant-isolation tests
-        if: matrix.flags == '--multi-tenant'
+      # Every generated project ships tests of its own: the health route, the
+      # fixtures, soft delete, the config check that keeps the public JWT
+      # default out of production, and tenant isolation with --multi-tenant.
+      - name: Run the generated project's tests
         run: pnpm test
         working-directory: demo-${{ matrix.label }}/api
 

@@ -77,13 +77,17 @@ const SHARED_FILES = [
 ];
 
 const DOCKER = ["api/Dockerfile", "api/.dockerignore", "api/docker-compose.yml", "api/.env.example"];
+// Every target with a src/config.ts gets the test that keeps the public
+// default JWT secret out of production. Cloudflare reads its secrets from
+// bindings and has no such file.
+const CONFIG_TEST = "api/tests/unit/config.test.ts";
 const PLATFORM_FILES = {
   cloudflare: ["api/wrangler.toml", "api/.dev.vars.example"],
-  node: DOCKER,
+  node: [...DOCKER, CONFIG_TEST],
   lambda: ["api/template.yaml", "api/samconfig.toml", "api/esbuild.config.mjs", ".github/workflows/deploy.yml",
-    "api/docker-compose.yml", "api/.env.example"],
-  railway: [...DOCKER, "api/railway.toml", "api/nixpacks.toml"],
-  fly: [...DOCKER, "api/fly.toml"],
+    "api/docker-compose.yml", "api/.env.example", CONFIG_TEST],
+  railway: [...DOCKER, CONFIG_TEST, "api/railway.toml", "api/nixpacks.toml"],
+  fly: [...DOCKER, CONFIG_TEST, "api/fly.toml"],
 };
 // Files that belong to exactly one platform (Dockerfile/.env.example are shared).
 const EXCLUSIVE_FILES = [
@@ -115,6 +119,25 @@ describe("setup-project.sh", () => {
     expect(existsSync(join(root, "proj"))).toBe(false);
   });
 
+  it.each([
+    ["a name with a space", "demo --railway"],
+    ["a flag where the name belongs", "--dry-run"],
+    ["upper-case letters", "MyApi"],
+    ["a path", "apps/my-api"],
+    ["a leading dot", ".hidden"],
+  ])("rejects %s as the project name and creates nothing", (_label, name) => {
+    const r = setup([name, "--node"]);
+    expect(r.exitCode).toBe(1);
+    expect(r.stderr).toContain(`Invalid project name: ${name}`);
+    expect(r.stderr).toMatch(/lower-case letters, digits/);
+    expect(existsSync(join(root, name))).toBe(false);
+  });
+
+  it.each(["my-api", "api2", "my_api.v2", "2fast"])("accepts %s as the project name", (name) => {
+    const r = dryRun(name);
+    expect(r.stdout).toContain(`Creating Nerva project: ${name}`);
+  });
+
   it("defaults to the node platform when no platform flag is given", () => {
     const r = dryRun("default-proj");
     expect(r.stdout).toContain("(platform: node)");
@@ -131,6 +154,7 @@ describe("setup-project.sh", () => {
     for (const f of EXCLUSIVE_FILES) {
       if (!PLATFORM_FILES[platform].includes(f)) r.notListed(f);
     }
+    if (platform === "cloudflare") r.notListed(CONFIG_TEST);
     expect(r.stdout).toContain("Would run: pnpm add hono drizzle-orm postgres zod @hono/zod-validator");
     expect(r.stdout).toContain("Would run: pnpm add -D vitest typescript@^6 eslint prettier drizzle-kit");
     expect(r.stdout).toContain("Dry-run complete");
@@ -284,6 +308,13 @@ describe("setup-project.sh", () => {
     const env = readFileSync(join(api, ".env.example"), "utf-8");
     expect(env).toContain("PORT=3000");
     expect(env).toContain("TENANCY_STRATEGY=row");
+    // The generated config refuses the value .env.example ships, in production.
+    const secret = /^JWT_SECRET=(.+)$/m.exec(env)?.[1];
+    expect(secret).toBeTruthy();
+    const config = readFileSync(join(api, "src/config.ts"), "utf-8");
+    expect(config).toContain(`const DEV_JWT_SECRET = '${secret}';`);
+    expect(config).toMatch(/\.refine\(\(value\) => value !== DEV_JWT_SECRET/);
+    expect(readFileSync(join(api, "tests/unit/config.test.ts"), "utf-8")).toContain(secret);
     expect(readFileSync(join(target, "README.md"), "utf-8")).toContain("## Multi-tenancy");
     expect(readJson(join(target, "postman/collection.json")).variable[0].value).toBe("http://localhost:3000");
   });
