@@ -40,6 +40,10 @@ updates:
       # A new Node.js major is a decision, not a routine update.
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
+      # Tags of this image read <image version>-<Node.js major>, which Dependabot
+      # takes for one version: it proposed 5.2.7-22 -> 5-26, a new Node.js major
+      # on a floating tag. Update this pin by hand; .devcontainer/Dockerfile says how.
+      - dependency-name: "devcontainers/javascript-node"
 
   - package-ecosystem: "docker-compose"
     directories:
