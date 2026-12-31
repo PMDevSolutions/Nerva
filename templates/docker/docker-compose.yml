@@ -1,3 +1,6 @@
+# Ports are published on 127.0.0.1 only, so nothing here is reachable from other
+# machines. To expose the API, put a reverse proxy in front of it or drop the
+# 127.0.0.1: prefix from its port. Keep the database ports on localhost.
 services:
   api:
     build:
@@ -6,7 +9,7 @@ services:
     container_name: nerva-api
     restart: unless-stopped
     ports:
-      - '${PORT:-3000}:3000'
+      - '127.0.0.1:${PORT:-3000}:3000'
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://${POSTGRES_USER:-nerva}:${POSTGRES_PASSWORD:-nerva_secret}@postgres:5432/${POSTGRES_DB:-nerva_db}
@@ -28,11 +31,11 @@ services:
       start_period: 10s
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine
     container_name: nerva-postgres
     restart: unless-stopped
     ports:
-      - '${DB_PORT:-5432}:5432'
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-nerva}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nerva_secret}
@@ -50,11 +53,11 @@ services:
       start_period: 10s
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine
     container_name: nerva-redis
     restart: unless-stopped
     ports:
-      - '${REDIS_PORT:-6379}:6379'
+      - '127.0.0.1:${REDIS_PORT:-6379}:6379'
     command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
     volumes:
       - redis_data:/data
@@ -68,11 +71,11 @@ services:
       start_period: 5s
 
   pgadmin:
-    image: dpage/pgadmin4:latest
+    image: dpage/pgadmin4:9.20.0
     container_name: nerva-pgadmin
     restart: unless-stopped
     ports:
-      - '${PGADMIN_PORT:-5050}:80'
+      - '127.0.0.1:${PGADMIN_PORT:-5050}:80'
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@nerva.dev}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}

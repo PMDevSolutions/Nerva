@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Hono } from 'hono';
 import { requestId } from 'hono/request-id';
-import { pingDatabase } from '../../src/db/ping';
-import { healthRoutes } from '../../src/routes/health';
+import { pingDatabase } from '../../src/db/ping.js';
+import { healthRoutes } from '../../src/routes/health.js';
 
-vi.mock('../../src/db/ping', () => ({
+vi.mock('../../src/db/ping.js', () => ({
   pingDatabase: vi.fn(),
 }));
 

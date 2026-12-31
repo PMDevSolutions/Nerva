@@ -389,6 +389,7 @@ elif [[ "$PLATFORM" == "railway" ]]; then
   step "Setting up Railway..."
   # Railway builds the same multi-stage image as the Node.js target
   copy_file "$TEMPLATES_DIR/node-server/Dockerfile" "$API_DIR/Dockerfile"
+  copy_file "$TEMPLATES_DIR/node-server/.dockerignore" "$API_DIR/.dockerignore"
   copy_file "$TEMPLATES_DIR/node-server/docker-compose.yml" "$API_DIR/docker-compose.yml"
   copy_file "$TEMPLATES_DIR/railway/railway.toml" "$API_DIR/railway.toml"
   copy_file "$TEMPLATES_DIR/railway/nixpacks.toml" "$API_DIR/nixpacks.toml"
@@ -419,6 +420,7 @@ elif [[ "$PLATFORM" == "fly" ]]; then
   step "Setting up Fly.io..."
   # Fly.io builds the same multi-stage image as the Node.js target
   copy_file "$TEMPLATES_DIR/node-server/Dockerfile" "$API_DIR/Dockerfile"
+  copy_file "$TEMPLATES_DIR/node-server/.dockerignore" "$API_DIR/.dockerignore"
   copy_file "$TEMPLATES_DIR/node-server/docker-compose.yml" "$API_DIR/docker-compose.yml"
   copy_file "$TEMPLATES_DIR/fly/fly.toml" "$API_DIR/fly.toml"
 
@@ -446,6 +448,7 @@ FENVEOF
 else
   step "Setting up Node.js / Docker..."
   copy_file "$TEMPLATES_DIR/node-server/Dockerfile" "$API_DIR/Dockerfile"
+  copy_file "$TEMPLATES_DIR/node-server/.dockerignore" "$API_DIR/.dockerignore"
   copy_file "$TEMPLATES_DIR/node-server/docker-compose.yml" "$API_DIR/docker-compose.yml"
 
   write_file "$API_DIR/.env.example" << 'ENVEOF'
@@ -958,9 +961,9 @@ environment:
 Wire the resolver into the app and scope every query:
 
 ```typescript
-import { tenantResolver, getTenant } from './tenancy/middleware';
-import { createTenantDb } from './tenancy/row-scope';
-import { tenants, projects, type Tenant } from './tenancy/schema';
+import { tenantResolver, getTenant } from './tenancy/middleware.js';
+import { createTenantDb } from './tenancy/row-scope.js';
+import { tenants, projects, type Tenant } from './tenancy/schema.js';
 
 app.use('/api/*', tenantResolver({
   baseDomain: config.TENANCY_BASE_DOMAIN,

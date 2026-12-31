@@ -6,8 +6,8 @@ import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
 import { serve } from '@hono/node-server';
-import { config } from './config';
-import { healthRoutes } from './routes/health';
+import { config } from './config.js';
+import { healthRoutes } from './routes/health.js';
 
 const app = new Hono();
 

@@ -1,0 +1,11 @@
+# Files that must not be sent to the Docker builder: local installs, secrets,
+# git history and local build output. The image installs and builds its own.
+node_modules
+.git
+.gitignore
+.env
+.env.*
+dist
+coverage
+*.log
+.DS_Store

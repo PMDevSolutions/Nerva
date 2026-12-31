@@ -1,13 +1,15 @@
 # Local development database for AWS Lambda projects. Production uses RDS or
 # Aurora (via RDS Proxy); this compose file only provides PostgreSQL for
 # `pnpm dev` and the test suite.
+# The port is published on 127.0.0.1 only, so the database is not reachable
+# from other machines.
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine
     container_name: nerva-postgres
     restart: unless-stopped
     ports:
-      - '${DB_PORT:-5432}:5432'
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-nerva}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nerva_secret}
